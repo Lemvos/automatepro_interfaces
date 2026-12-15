@@ -38,13 +38,13 @@ A manual run of `publish-deb.yaml` has to select a tag as well.
 2. Tag the merge commit `v<version>` and push the tag.
 3. `verify-tag`, on a GitHub-hosted runner, rejects a ref that is not a tag, a tag whose commit is not on `master`, and a tag whose version, without the leading `v`, differs from the `<version>` in `package.xml`.
    The workflow does not re-run `ci.yaml`; it relies on the tagged commit being on `master`.
-4. `build-deb` builds the `.deb` once per architecture, as root in the digest-pinned `ros:humble-ros-base-jammy` container, with a 45-minute timeout, on GitHub's `ubuntu-22.04-arm` and `ubuntu-22.04` runners.
+4. `build-deb` builds the `.deb` once per architecture, as root in the digest-pinned `ros:jazzy-ros-base-noble` container, with a 45-minute timeout, on GitHub's `ubuntu-22.04-arm` and `ubuntu-22.04` runners.
    It runs `bloom-generate rosdebian` and `fakeroot debian/rules binary`; bloom takes the version from `package.xml`.
-5. `publish-deb` runs only when both builds succeed, installs the Cloudsmith CLI, pinned at 1.20.2, and pushes both packages to `<CLOUDSMITH_OWNER>/<CLOUDSMITH_REPO>/ubuntu/jammy`.
+5. `publish-deb` runs only when both builds succeed, installs the Cloudsmith CLI, pinned at 1.20.2, and pushes both packages to `<CLOUDSMITH_OWNER>/<CLOUDSMITH_REPO>/ubuntu/noble`.
 
 The release workflow has no concurrency group, so every tag builds.
 
-The packages that depend on this one install the published `ros-humble-automatepro-interfaces`, so a release reaches them once it is on Cloudsmith.
+The packages that depend on this one install the published `ros-jazzy-automatepro-interfaces`, so a release reaches them once it is on Cloudsmith.
 
 > [!CAUTION]
 > A push to Cloudsmith cannot be undone.
