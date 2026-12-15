@@ -37,7 +37,7 @@ jobs:
   # ahead of build-deb means a tag that fails either check spends no build
   # minutes.
   verify-tag:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       # fetch-depth: 0 because the reachability check below needs the history
@@ -94,9 +94,9 @@ jobs:
           # run jobs on a self-hosted runner, which a fork's pull request could
           # reach.
           - arch: arm64
-            runner: ubuntu-22.04-arm
+            runner: ubuntu-24.04-arm
           - arch: amd64
-            runner: ubuntu-22.04
+            runner: ubuntu-24.04
     runs-on: ${{ matrix.runner }}
     # Well under the 360-minute default, so a wedged build fails instead of
     # holding a runner for six hours.
@@ -143,7 +143,7 @@ jobs:
 
   publish-deb:
     needs: build-deb
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Download artifacts

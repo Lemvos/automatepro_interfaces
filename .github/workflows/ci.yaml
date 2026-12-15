@@ -44,7 +44,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [ubuntu-22.04, ubuntu-22.04-arm]
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
     runs-on: ${{ matrix.runner }}
     # Room for a cold container pull and the full suite, well under the
     # 360-minute default.
@@ -118,7 +118,7 @@ jobs:
   # GitHub-hosted ubuntu images ship shellcheck, which actionlint delegates
   # run-block linting to.
   lint-workflows:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - name: Checkout repository
@@ -169,7 +169,7 @@ jobs:
   # container, like lint-workflows: the GitHub-hosted image already provides
   # python3 and docker.
   lint-docs-and-config:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - name: Checkout repository
@@ -208,7 +208,7 @@ jobs:
   # 72 characters, so the step skips them too. The title reaches the script
   # through env:, never interpolated.
   pr-title:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - name: Lint the pull request title
@@ -238,7 +238,7 @@ jobs:
   all-green:
     if: always()
     needs: [build-and-test, lint-workflows, lint-docs-and-config, pr-title]
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - name: Require every check to have succeeded
