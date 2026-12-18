@@ -23,7 +23,7 @@ The two files are checked only at the root of a git repository.
 
 The definitions themselves are checked by `colcon build`, which fails on a definition that does not parse or names a type it cannot resolve.
 
-CI builds the package and runs this suite on every pull request and every push to `master`, on amd64 (`ubuntu-22.04`) and arm64 (`ubuntu-22.04-arm`), in the `ros:humble-ros-base-jammy` container.
+CI builds the package and runs this suite on every pull request and every push to `master`, on amd64 (`ubuntu-24.04`) and arm64 (`ubuntu-24.04-arm`), in the `ros:jazzy-ros-base-noble` container.
 Each architecture reports its own result, and a new push to a pull request cancels the run in progress.
 A pull request merges only when the `all-green` check passes, which needs every check of [Tests](#tests) and [Linters](#linters) to succeed and the pull request title to be a Conventional Commits subject, such as `docs: correct the CAN dlc range`.
 

@@ -15,7 +15,7 @@
 cmake_minimum_required(VERSION 3.22)
 project(automatepro_interfaces)
 
-# C++17 -- ROS 2 Humble target standard, for the generated C++ type support.
+# C++17 -- ROS 2 Jazzy target standard, for the generated C++ type support.
 if(NOT CMAKE_CXX_STANDARD)
   set(CMAKE_CXX_STANDARD 17)
   set(CMAKE_CXX_STANDARD_REQUIRED ON)

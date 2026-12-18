@@ -2,6 +2,17 @@
 Changelog for package automatepro_interfaces
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+2.0.0 (2026-12-18)
+------------------
+* Build the package for ROS 2 Jazzy on Ubuntu 24.04. It is now
+  ``ros-jazzy-automatepro-interfaces``; a system with ROS 2 Humble stays on
+  1.1.1.
+* No message or service changes a field, a type or a constant against 1.1.1.
+* ROS 2 Jazzy checks the values a Python node writes into a message only when
+  ``ROS_PYTHON_CHECK_FIELDS=1`` is set in its environment; Humble checked them
+  by default. Without it a ``duty_cycle_percent`` of 300 is sent as 44, and a
+  value of the wrong type ends the process.
+
 1.1.1 (2026-11-26)
 ------------------
 * Name Lemvos GmbH as maintainer, author and copyright holder in

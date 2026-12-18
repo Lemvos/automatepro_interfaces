@@ -1,6 +1,6 @@
 # AutomatePro Interfaces
 
-[![ROS 2 Humble](https://img.shields.io/badge/ROS2-Humble-blue.svg)](https://docs.ros.org/en/humble/)
+[![ROS 2 Jazzy](https://img.shields.io/badge/ROS2-Jazzy-blue.svg)](https://docs.ros.org/en/jazzy/)
 [![CI](https://img.shields.io/github/actions/workflow/status/Lemvos/automatepro_interfaces/ci.yaml?branch=master)](https://github.com/Lemvos/automatepro_interfaces/actions)
 
 ROS 2 message and service definitions for the AutomatePro IO controller and drivers.
@@ -25,7 +25,7 @@ The package contains no nodes; the AutomatePro drivers and the [AutomatePro tuto
 
 ## Prerequisites
 
-- Ubuntu 22.04 and ROS 2 Humble.
+- Ubuntu 24.04 and ROS 2 Jazzy.
 - `colcon` (`python3-colcon-common-extensions`) and `rosdep`.
 
 ## Quick Start
@@ -36,9 +36,9 @@ Build the package in a colcon workspace:
 mkdir -p ~/ros2_ws/src && cd ~/ros2_ws/src
 git clone https://github.com/Lemvos/automatepro_interfaces.git
 cd ~/ros2_ws
-source /opt/ros/humble/setup.bash
+source /opt/ros/jazzy/setup.bash
 rosdep update
-rosdep install --from-paths src --ignore-src --rosdistro humble -y
+rosdep install --from-paths src --ignore-src --rosdistro jazzy -y
 colcon build --symlink-install --packages-select automatepro_interfaces
 source install/setup.bash
 ```
@@ -235,7 +235,7 @@ The request is empty; the response carries `success` (`bool`).
 ## Installation
 
 Build from source as in the [Quick Start](#quick-start); `ros2 interface package automatepro_interfaces` then lists the types.
-Prebuilt arm64 and amd64 packages, `ros-humble-automatepro-interfaces`, are published to the AutomatePro package repository, which AutomatePro systems are configured to use.
+Prebuilt arm64 and amd64 packages, `ros-jazzy-automatepro-interfaces`, are published to the AutomatePro package repository, which AutomatePro systems are configured to use.
 
 ## Documentation
 

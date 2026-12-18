@@ -13,7 +13,7 @@ on:
 # Keep in step with the base image the package is built in: this is the Ubuntu
 # codename the .deb targets, and it selects the Cloudsmith upload path.
 env:
-  DEB_CODENAME: jammy
+  DEB_CODENAME: noble
 
 # Least privilege: no job writes to the repository. Checkout needs only
 # contents: read, the artifact steps use the Actions runtime token rather than
@@ -37,7 +37,7 @@ jobs:
   # ahead of build-deb means a tag that fails either check spends no build
   # minutes.
   verify-tag:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       # fetch-depth: 0 because the reachability check below needs the history
@@ -94,9 +94,9 @@ jobs:
           # run jobs on a self-hosted runner, which a fork's pull request could
           # reach.
           - arch: arm64
-            runner: ubuntu-22.04-arm
+            runner: ubuntu-24.04-arm
           - arch: amd64
-            runner: ubuntu-22.04
+            runner: ubuntu-24.04
     runs-on: ${{ matrix.runner }}
     # Well under the 360-minute default, so a wedged build fails instead of
     # holding a runner for six hours.
@@ -106,7 +106,7 @@ jobs:
       # change what builds the artifact every vessel installs. The same
       # multi-arch index digest as ci.yaml; bump the digest and the tag
       # together.
-      image: ros:humble-ros-base-jammy@sha256:afb40d6be65331c20a114d4e229a7ef099fed1b17bf6370daee193514b32aa16
+      image: ros:jazzy-ros-base-noble@sha256:c7f97b40c5f31c00622bad14535a1fda6cc4d650f3c4c1b21e898cb68e68f75c
       options: --user root
     steps:
       # Nothing in this job reads git history, and the container carries no git
@@ -143,7 +143,7 @@ jobs:
 
   publish-deb:
     needs: build-deb
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Download artifacts
