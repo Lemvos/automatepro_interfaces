@@ -2,7 +2,7 @@
 Changelog for package automatepro_interfaces
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-2.0.0 (2026-12-15)
+2.0.0 (2026-12-18)
 ------------------
 * Build the package for ROS 2 Jazzy on Ubuntu 24.04. It is now
   ``ros-jazzy-automatepro-interfaces``; a system with ROS 2 Humble stays on
